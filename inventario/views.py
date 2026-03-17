@@ -12,6 +12,12 @@ def contact(request, name):
 
 def categorias(request):
     categorias = Categoria.objects.all()
+    
+    nombre = request.GET.get('nombre')
+    
+    if nombre:
+        categorias = categorias.filter(nombre__icontains=nombre)
+    
     return render(request, 'categorias.html', {
         "categorias": categorias
     })
